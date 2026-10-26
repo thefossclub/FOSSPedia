@@ -20,6 +20,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # 1. Detect what files changed in this PR/push
+      - name: Check changed files
+        id: changes
+        uses: dorny/paths-filter@v3
+        with:
+          filters:
+            code:
+              - "src/**"
+              - "prisma/**"
+              - "package*.json"
+              - "tsconfig.json"
+              - "next.config.*"
+              - "tailwind.config.*"
+            prisma:
+              - "prisma/**"
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -29,24 +45,42 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # 2. Cache Next.js build artifacts across runs
+      - name: Next.js build cache
+        if: steps.changes.outputs.code == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-${{ hashFiles('**/*.ts', '**/*.tsx') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-
+
+      # 3. Prisma checks (always needed if code changed)
       - name: Validate Prisma Schema
+        if: steps.changes.outputs.code == 'true'
         run: npx prisma validate
         env:
           DATABASE_URL: "postgresql://dummy:dummy@localhost:5432/dummy"
 
       - name: Generate Prisma client
+        if: steps.changes.outputs.code == 'true'
         run: npx prisma generate
 
-      - name: Lint
-        run: npm run lint
-
+      # 4. Lint and Format (Format checks everything; Lint checks code)
       - name: Check formatting
         run: npm run format:check
 
+      - name: Lint
+        if: steps.changes.outputs.code == 'true'
+        run: npm run lint
+
+      # 5. Type-check & Build (Skipped for markdown/docs PRs!)
       - name: Type-check
+        if: steps.changes.outputs.code == 'true'
         run: npx tsc --noEmit
 
       - name: Build
+        if: steps.changes.outputs.code == 'true'
         run: npm run build
         env:
           DATABASE_URL: "postgresql://dummy:dummy@localhost:5432/dummy"
