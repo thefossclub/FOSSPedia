@@ -32,8 +32,8 @@ and results, correct answers, and leaderboards are hidden until the quiz closes.
 
 ## Prerequisites
 
-- Node.js 18.18+ or newer
-- npm
+- Node.js 18.18+ or newer (or Bun 1.1+)
+- Bun
 - A PostgreSQL database connection (local Postgres, Docker, or Supabase)
 
 ---
@@ -43,7 +43,7 @@ and results, correct answers, and leaderboards are hidden until the quiz closes.
 ### 1. Install dependencies
 
 ```bash
-npm install
+bun install
 ```
 
 ### 2. Configure environment variables
@@ -61,7 +61,7 @@ SEED_ADMIN_NAME="Quiz Admin"
 Generate a strong secret with:
 
 ```bash
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+bun -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
 For Supabase, use the direct connection string (port `5432`) instead of the pooled connection string when running Prisma migrations or `db push`.
@@ -69,15 +69,15 @@ For Supabase, use the direct connection string (port `5432`) instead of the pool
 ### 3. Create the database schema
 
 ```bash
-npm run db:push
+bun run db:push
 # or
-npm run db:migrate
+bun run db:migrate
 ```
 
 ### 4. Seed demo data
 
 ```bash
-npm run seed
+bun run seed
 ```
 
 This creates the default demo users and quizzes:
@@ -100,13 +100,13 @@ The seeded content includes:
 ### 5. Inspect the database
 
 ```bash
-npm run db:studio
+bun run db:studio
 ```
 
 ### 6. Run the app
 
 ```bash
-npm run dev
+bun dev
 ```
 
 Then open http://localhost:3000.
@@ -114,8 +114,8 @@ Then open http://localhost:3000.
 For a production-style check:
 
 ```bash
-npm run build
-npm run start
+bun run build
+bun run start
 ```
 
 ---
@@ -125,16 +125,16 @@ npm run start
 Run the repo checks before changing code or validating a release:
 
 ```bash
-npm run lint
-npm run typecheck
-npm run build
+bun run lint
+bun run typecheck
+bun run build
 ```
 
 Optional development checks:
 
 ```bash
-npm run format:check
-npm run db:studio
+bun run format:check
+bun run db:studio
 ```
 
 Expected result: no lint errors, no TypeScript errors, and a successful Next.js production build.
@@ -162,7 +162,7 @@ src/
 - **`AUTH_SECRET environment variable is required in production`** — add `AUTH_SECRET` to `.env` before deploying.
 - **`Can't reach database server`** — confirm `DATABASE_URL` points to the direct Postgres connection and not a pooler endpoint.
 - **Times look off by a few hours** — all quiz windows are entered and displayed in IST (UTC+5:30).
-- **No quizzes on the dashboard** — only `PUBLISHED` quizzes appear for participants. Publish a quiz in the admin console or run `npm run seed`.
+- **No quizzes on the dashboard** — only `PUBLISHED` quizzes appear for participants. Publish a quiz in the admin console or run `bun run seed`.
 - **Admin pages redirect to `/dashboard`** — only the admin role is permitted inside `/admin`.
 
 ---

@@ -80,7 +80,7 @@ curl -s -b cookies.txt -X POST http://localhost:3000/api/attempts/<ATTEMPT_ID>/s
 curl -s -b cookies.txt http://localhost:3000/api/leaderboard
 ```
 
-Use Prisma Studio (`npm run db:studio`) if you need quiz IDs, question IDs, or option IDs quickly.
+Use Prisma Studio (`bun run db:studio`) if you need quiz IDs, question IDs, or option IDs quickly.
 
 ---
 
@@ -112,13 +112,13 @@ Use Prisma Studio (`npm run db:studio`) if you need quiz IDs, question IDs, or o
 
 | Script                | What it does                          |
 | --------------------- | ------------------------------------- |
-| `npm run dev`         | Start the local Next.js dev server.   |
-| `npm run build`       | Run the production build.             |
-| `npm run start`       | Serve the built app.                  |
-| `npm run lint`        | Run ESLint.                           |
-| `npm run typecheck`   | Run the TypeScript checker.           |
-| `npm run seed`        | Seed demo users and quiz data.        |
-| `npm run db:push`     | Sync the Prisma schema to PostgreSQL. |
-| `npm run db:migrate`  | Create and apply Prisma migrations.   |
-| `npm run db:studio`   | Open Prisma Studio.                   |
-| `npm run db:generate` | Regenerate the Prisma client.         |
+| `bun dev`             | Start the local Next.js dev server.   |
+| `bun run build`       | Run the production build.             |
+| `bun run start`       | Serve the built app.                  |
+| `bun run lint`        | Run ESLint.                           |
+| `bun run typecheck`   | Run the TypeScript checker.           |
+| `bun run seed`        | Seed demo users and quiz data.        |
+| `bun run db:push`     | Sync the Prisma schema to PostgreSQL. |
+| `bun run db:migrate`  | Create and apply Prisma migrations.   |
+| `bun run db:studio`   | Open Prisma Studio.                   |
+| `bun run db:generate` | Regenerate the Prisma client.         |

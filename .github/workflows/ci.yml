@@ -36,14 +36,13 @@ jobs:
             prisma:
               - "prisma/**"
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          node-version: 20
-          cache: npm
+          bun-version: latest
 
       - name: Install dependencies
-        run: npm ci
+        run: bun install --frozen-lockfile
 
       # 2. Cache Next.js build artifacts across runs
       - name: Next.js build cache
@@ -51,37 +50,37 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ github.workspace }}/.next/cache
-          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-${{ hashFiles('**/*.ts', '**/*.tsx') }}
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/bun.lock') }}-${{ hashFiles('**/*.ts', '**/*.tsx') }}
           restore-keys: |
-            ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-
+            ${{ runner.os }}-nextjs-${{ hashFiles('**/bun.lock') }}-
 
       # 3. Prisma checks (always needed if code changed)
       - name: Validate Prisma Schema
         if: steps.changes.outputs.code == 'true'
-        run: npx prisma validate
+        run: bunx prisma validate
         env:
           DATABASE_URL: "postgresql://dummy:dummy@localhost:5432/dummy"
 
       - name: Generate Prisma client
         if: steps.changes.outputs.code == 'true'
-        run: npx prisma generate
+        run: bunx prisma generate
 
       # 4. Lint and Format (Format checks everything; Lint checks code)
       - name: Check formatting
-        run: npm run format:check
+        run: bun run format:check
 
       - name: Lint
         if: steps.changes.outputs.code == 'true'
-        run: npm run lint
+        run: bun run lint
 
       # 5. Type-check & Build (Skipped for markdown/docs PRs!)
       - name: Type-check
         if: steps.changes.outputs.code == 'true'
-        run: npx tsc --noEmit
+        run: bun run typecheck
 
       - name: Build
         if: steps.changes.outputs.code == 'true'
-        run: npm run build
+        run: bun run build
         env:
           DATABASE_URL: "postgresql://dummy:dummy@localhost:5432/dummy"
           AUTH_SECRET: "dummy-secret-at-least-32-characters-for-ci-build"
