@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { FaGithub, FaGoogle } from "react-icons/fa";
 
@@ -66,8 +66,88 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
+  //email verification step (shown after registering, or when an unverified account tries to log in).
+  const [verifying, setVerifying] = useState(false);
+  const [code, setCode] = useState("");
+  const [notice, setNotice] = useState<string | null>(null);
+  const [cooldown, setCooldown] = useState(0);
   const isRegister = mode === "register";
   const [showPassword, setShowPassword] = useState(false);
+
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = setTimeout(() => setCooldown((value) => value - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [cooldown]);
+
+  async function signIn() {
+    const response = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+    const data = (await response.json()) as { error?: string };
+    if (!response.ok) {
+      setError(data.error ?? "Something went wrong");
+      return;
+    }
+    router.push(nextPath);
+    router.refresh();
+  }
+
+  async function requestCode() {
+    const response = await fetch("/api/auth/resend-verification", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    const data = (await response.json()) as {
+      error?: string;
+      retryAfterSeconds?: number;
+    };
+    if (response.ok) {
+      setNotice(`We sent a 6-digit code to ${email}.`);
+      setCooldown(60);
+    } else {
+      setNotice(null);
+      setError(data.error ?? "Could not send the code");
+      if (data.retryAfterSeconds) setCooldown(data.retryAfterSeconds);
+    }
+  }
+
+  async function handleVerify(event: React.FormEvent) {
+    event.preventDefault();
+    setError(null);
+    setLoading(true);
+    try {
+      const response = await fetch("/api/auth/verify-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, code }),
+      });
+      const data = (await response.json()) as { error?: string };
+      if (!response.ok) {
+        setError(data.error ?? "Verification failed");
+        return;
+      }
+      await signIn();
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleResend() {
+    setError(null);
+    setNotice(null);
+    try {
+      await requestCode();
+    } catch {
+      setError("Network error. Please try again.");
+    }
+  }
+
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     setError(null);
@@ -82,9 +162,30 @@ export function AuthForm({ mode }: { mode: Mode }) {
         ),
       });
 
-      const data = (await response.json()) as { error?: string };
+      const data = (await response.json()) as {
+        error?: string;
+        code?: string;
+        verificationRequired?: boolean;
+        emailSent?: boolean;
+      };
+
+      if (response.status === 403 && data.code === "EMAIL_NOT_VERIFIED") {
+        setVerifying(true);
+        await requestCode();
+        return;
+      }
       if (!response.ok) {
         setError(data.error ?? "Something went wrong");
+        return;
+      }
+      if (data.verificationRequired) {
+        setVerifying(true);
+        if (data.emailSent) {
+          setNotice(`We sent a 6-digit code to ${email}.`);
+          setCooldown(60);
+        } else {
+          setError("We couldn't send the email. Tap “Resend code” to retry.");
+        }
         return;
       }
 
@@ -95,6 +196,73 @@ export function AuthForm({ mode }: { mode: Mode }) {
     } finally {
       setLoading(false);
     }
+  }
+
+  if (verifying) {
+    return (
+      <div className="mx-auto w-full max-w-md">
+        <div className="card">
+          <h1 className="text-2xl font-bold tracking-tight">
+            Verify your email
+          </h1>
+          <p className="mt-1 text-sm text-slate-500">
+            Enter the 6-digit code we emailed to {email}. It expires in 10
+            minutes.
+          </p>
+
+          <form onSubmit={handleVerify} className="mt-6 space-y-4">
+            <div>
+              <label className="label" htmlFor="code">
+                Verification code
+              </label>
+              <input
+                id="code"
+                className="input text-center text-xl tracking-[0.5em]"
+                value={code}
+                onChange={(event) =>
+                  setCode(event.target.value.replace(/\D/g, "").slice(0, 6))
+                }
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={6}
+                required
+              />
+            </div>
+
+            {notice && !error && (
+              <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700 ring-1 ring-inset ring-emerald-200">
+                {notice}
+              </p>
+            )}
+            {error && (
+              <p
+                role="alert"
+                className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 ring-1 ring-inset ring-red-200"
+              >
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="btn-primary w-full"
+              disabled={loading || code.length !== 6}
+            >
+              {loading ? "Please wait…" : "Verify and continue"}
+            </button>
+          </form>
+
+          <button
+            type="button"
+            onClick={handleResend}
+            disabled={cooldown > 0}
+            className="btn-secondary mt-3 w-full"
+          >
+            {cooldown > 0 ? `Resend code in ${cooldown}s` : "Resend code"}
+          </button>
+        </div>
+      </div>
+    );
   }
 
   return (

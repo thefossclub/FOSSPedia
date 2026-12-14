@@ -40,6 +40,16 @@ export async function POST(request: Request) {
     );
   }
 
+  if (!user.emailVerified) {
+    return NextResponse.json(
+      {
+        error: "Verify your email address to continue.",
+        code: "EMAIL_NOT_VERIFIED",
+      },
+      { status: 403 }
+    );
+  }
+
   const token = await createSessionToken({
     userId: user.id,
     email: user.email,
