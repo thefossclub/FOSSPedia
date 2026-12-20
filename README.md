@@ -9,6 +9,7 @@ and results, correct answers, and leaderboards are hidden until the quiz closes.
 ## Features
 
 - **Email/password authentication** using bcrypt and signed HTTP-only JWT session cookies.
+- **Email verification**: new email/password accounts must confirm a 6-digit code (10-minute expiry, single use, 5 attempts, resend limited to 1/min and 5/hour) before they can log in. GitHub/Google sign-ins are verified by the provider.
 - **GitHub and Google sign-in** (optional) on `/login` and `/register`, linking to an existing account when the provider has verified the same email.
 - **Role-based access**: the first registered user becomes an admin, and non-admins are redirected away from `/admin`.
 - **Time-based quiz lifecycle**: quizzes are scheduled in IST (UTC+5:30), derive `UPCOMING`/`LIVE`/`ENDED` phases, and can be placed in `ARCHIVED` once complete.
