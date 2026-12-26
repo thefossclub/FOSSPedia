@@ -49,13 +49,15 @@ bun install
 
 ### 2. Configure environment variables
 
-Create a `.env` file in the project root and set:
+Copy `.env.example` to `.env` in the project root and set:
 
 ```env
 DATABASE_URL="postgresql://user:password@host:5432/dbname?schema=public"
 AUTH_SECRET="replace-with-a-long-random-string"
 AUTH_GITHUB_ID=""
 AUTH_GITHUB_SECRET=""
+AUTH_GOOGLE_ID=""
+AUTH_GOOGLE_SECRET=""
 SEED_ADMIN_EMAIL="admin@example.com"
 SEED_ADMIN_PASSWORD="admin12345"
 SEED_ADMIN_NAME="Quiz Admin"
@@ -67,15 +69,23 @@ Generate a strong secret with:
 bun -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-For Supabase, use the direct connection string (port `5432`) instead of the pooled connection string when running Prisma migrations or `db push`.
+For Supabase, use the direct connection string (port `5432`) instead of the pooled connection string when running `bun run db:push`.
 
-### 3. Create the database schema
+### 3. Generate the Prisma client and push the schema
+
+Generate the Prisma client first. This step does not need a running database, and `typecheck` and `build` require it on a fresh clone.
+
+```bash
+bun run db:generate
+```
+
+Once `DATABASE_URL` points to a running PostgreSQL database, push the schema:
 
 ```bash
 bun run db:push
-# or
-bun run db:migrate
 ```
+
+This repository has no `prisma/migrations/` directory and applies schema changes with `bun run db:push`.
 
 ### 4. Seed demo data
 
@@ -151,7 +161,7 @@ Account linking rules (both providers):
 
 ## Automated checks
 
-Run the repo checks before changing code or validating a release:
+Run the repo checks before changing code or validating a release. On a fresh clone, run `bun run db:generate` before `typecheck` and `build`.
 
 ```bash
 bun run lint
