@@ -110,9 +110,9 @@ async function seedAttempt(
 }
 
 async function main() {
-  const adminEmail = process.env.SEED_ADMIN_EMAIL ?? "admin@example.com";
-  const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? "admin12345";
-  const adminName = process.env.SEED_ADMIN_NAME ?? "Quiz Admin";
+  const adminEmail = process.env.SEED_ADMIN_EMAIL || "admin@example.com";
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD || "admin12345";
+  const adminName = process.env.SEED_ADMIN_NAME || "Quiz Admin";
 
   const admin = await upsertUser(adminEmail, adminName, adminPassword, "ADMIN");
   const alice = await upsertUser(
