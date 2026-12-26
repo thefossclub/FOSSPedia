@@ -10,6 +10,7 @@ import {
   type SessionPayload,
 } from "@/lib/jwt";
 import { prisma } from "@/lib/prisma";
+import { getProfile } from "@/lib/profile";
 
 export { SESSION_COOKIE, createSessionToken, verifySessionToken };
 export type { SessionPayload };
@@ -37,10 +38,7 @@ export async function getSession(): Promise<SessionPayload | null> {
 export async function getCurrentUser() {
   const session = await getSession();
   if (!session) return null;
-  return prisma.user.findUnique({
-    where: { id: session.userId },
-    select: { id: true, name: true, email: true, role: true, createdAt: true },
-  });
+  return getProfile(prisma, session.userId);
 }
 
 /** Redirect to /login when the visitor is not authenticated. */
