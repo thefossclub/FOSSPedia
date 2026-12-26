@@ -1,7 +1,13 @@
 import { z } from "zod";
 
+export const nameSchema = z
+  .string()
+  .trim()
+  .min(2, "Name must be at least 2 characters")
+  .max(80, "Name must be at most 80 characters");
+
 export const registerSchema = z.object({
-  name: z.string().trim().min(2, "Name must be at least 2 characters").max(80),
+  name: nameSchema,
   email: z.string().trim().toLowerCase().email("Enter a valid email address"),
   password: z
     .string()
@@ -13,6 +19,14 @@ export const loginSchema = z.object({
   email: z.string().trim().toLowerCase().email("Enter a valid email address"),
   password: z.string().min(1, "Password is required"),
 });
+
+export const updateProfileSchema = z
+  .object({
+    name: nameSchema,
+  })
+  .strict();
+
+export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;
 
 export const submitAttemptSchema = z.object({
   answers: z
