@@ -29,9 +29,9 @@ export function LeaderboardTable({
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+    <div className="border-border bg-card overflow-hidden rounded-xl border shadow-sm">
       <table className="w-full text-sm">
-        <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
+        <thead className="bg-slate-50 text-left text-xs tracking-wide text-slate-500 uppercase dark:bg-slate-800/60 dark:text-slate-400">
           <tr>
             <th className="px-4 py-3 font-semibold">Rank</th>
             <th className="px-4 py-3 font-semibold">Participant</th>
@@ -77,7 +77,7 @@ export function LeaderboardTable({
                     <span className="font-medium text-slate-900 dark:text-slate-100">
                       {row.name}
                       {isMe && (
-                        <span className="ml-2 text-xs font-semibold text-brand-600 dark:text-brand-400">
+                        <span className="text-brand-600 dark:text-brand-400 ml-2 text-xs font-semibold">
                           You
                         </span>
                       )}
@@ -88,11 +88,11 @@ export function LeaderboardTable({
                   {row.score}
                 </td>
                 {showQuizzesTaken && (
-                  <td className="px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-400">
+                  <td className="px-4 py-3 text-right text-slate-600 tabular-nums dark:text-slate-400">
                     {row.quizzesTaken ?? 0}
                   </td>
                 )}
-                <td className="hidden px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-400 sm:table-cell">
+                <td className="hidden px-4 py-3 text-right text-slate-600 tabular-nums sm:table-cell dark:text-slate-400">
                   {accuracy}%
                 </td>
               </tr>

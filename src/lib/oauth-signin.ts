@@ -1,7 +1,7 @@
 // Resolves an OAuth sign-in to a local user: reuses a stored provider link,
 // links a verified provider email to an existing local account, or creates a user.
 
-import type { PrismaClient } from "@prisma/client";
+import type { PrismaClient } from "@/generated/prisma/client";
 
 import type { OAuthProfile } from "@/lib/oauth";
 

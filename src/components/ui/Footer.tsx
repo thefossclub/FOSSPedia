@@ -13,7 +13,7 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer
-      className="relative mx-auto w-full max-w-6xl overflow-hidden rounded-2xl border border-border px-4 py-8 md:py-12"
+      className="border-border relative mx-auto w-full max-w-6xl overflow-hidden rounded-2xl border px-4 py-8 md:py-12"
       // Opaque page-colored base so the fixed grid background doesn't show through,
       // with the original 5% slate tint layered on top so the look stays the same.
       style={{
@@ -36,11 +36,11 @@ export default function Footer() {
                   alt="TFC logo"
                 />
               </div>
-              <h3 className="text-xl font-bold tracking-tight text-foreground">
+              <h3 className="text-foreground text-xl font-bold tracking-tight">
                 The FOSS Club
               </h3>
             </div>
-            <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
+            <p className="text-muted-foreground mb-6 text-sm leading-relaxed">
               Learn, build, and collaborate with fellow open-source enthusiasts
               in a community dedicated to free and open source software.
             </p>
@@ -49,7 +49,7 @@ export default function Footer() {
                 href="https://github.com/thefossclub"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-muted/50 p-2.5 text-muted-foreground shadow-sm transition-all hover:bg-muted hover:text-green-500"
+                className="bg-muted/50 text-muted-foreground hover:bg-muted rounded-lg p-2.5 shadow-sm transition-all hover:text-green-500"
               >
                 <FaGithub className="h-4 w-4" />
                 <span className="sr-only">GitHub</span>
@@ -58,7 +58,7 @@ export default function Footer() {
                 href="https://discord.gg/BgHwhRZg3r"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-muted/50 p-2.5 text-muted-foreground shadow-sm transition-all hover:bg-muted hover:text-green-500"
+                className="bg-muted/50 text-muted-foreground hover:bg-muted rounded-lg p-2.5 shadow-sm transition-all hover:text-green-500"
               >
                 <FaDiscord className="h-4 w-4" />
                 <span className="sr-only">Discord</span>
@@ -67,7 +67,7 @@ export default function Footer() {
                 href="https://twitter.com/thefossclub"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-muted/50 p-2.5 text-muted-foreground shadow-sm transition-all hover:bg-muted hover:text-green-500"
+                className="bg-muted/50 text-muted-foreground hover:bg-muted rounded-lg p-2.5 shadow-sm transition-all hover:text-green-500"
               >
                 <FaTwitter className="h-4 w-4" />
                 <span className="sr-only">Twitter</span>
@@ -76,7 +76,7 @@ export default function Footer() {
                 href="https://linkedin.com/company/thefossclub"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-muted/50 p-2.5 text-muted-foreground shadow-sm transition-all hover:bg-muted hover:text-green-500"
+                className="bg-muted/50 text-muted-foreground hover:bg-muted rounded-lg p-2.5 shadow-sm transition-all hover:text-green-500"
               >
                 <FaLinkedin className="h-4 w-4" />
                 <span className="sr-only">LinkedIn</span>
@@ -85,7 +85,7 @@ export default function Footer() {
                 href="https://instagram.com/thefossclub"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-muted/50 p-2.5 text-muted-foreground shadow-sm transition-all hover:bg-muted hover:text-green-500"
+                className="bg-muted/50 text-muted-foreground hover:bg-muted rounded-lg p-2.5 shadow-sm transition-all hover:text-green-500"
               >
                 <FaInstagram className="h-4 w-4" />
                 <span className="sr-only">Instagram</span>
@@ -94,7 +94,7 @@ export default function Footer() {
                 href="https://matrix.to/#/#thefossclub:matrix.org"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-muted/50 p-2.5 text-muted-foreground shadow-sm transition-all hover:bg-muted hover:text-green-500"
+                className="bg-muted/50 text-muted-foreground hover:bg-muted rounded-lg p-2.5 shadow-sm transition-all hover:text-green-500"
               >
                 <PiMatrixLogoFill className="h-4 w-4" />
                 <span className="sr-only">Matrix</span>
@@ -103,7 +103,7 @@ export default function Footer() {
                 href="https://mas.to/@thefossclub"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-muted/50 p-2.5 text-muted-foreground shadow-sm transition-all hover:bg-muted hover:text-green-500"
+                className="bg-muted/50 text-muted-foreground hover:bg-muted rounded-lg p-2.5 shadow-sm transition-all hover:text-green-500"
               >
                 <FaMastodon className="h-4 w-4" />
                 <span className="sr-only">Mastodon</span>
@@ -113,14 +113,14 @@ export default function Footer() {
 
           <div className="grid w-full grid-cols-2 gap-8 text-left md:w-auto md:grid-cols-3 md:gap-12">
             <div className="flex flex-col">
-              <h3 className="relative mb-4 inline-block text-sm font-bold uppercase tracking-wider text-foreground after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-6 after:rounded-full after:bg-green-500 after:content-['']">
+              <h3 className="text-foreground relative mb-4 inline-block text-sm font-bold tracking-wider uppercase after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-6 after:rounded-full after:bg-green-500 after:content-['']">
                 Quick Links
               </h3>
               <ul className="space-y-3 text-sm">
                 <li>
                   <Link
                     href="#home"
-                    className="inline-block text-muted-foreground transition-all hover:translate-x-1 hover:text-green-500"
+                    className="text-muted-foreground inline-block transition-all hover:translate-x-1 hover:text-green-500"
                   >
                     Home
                   </Link>
@@ -128,7 +128,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="#about"
-                    className="inline-block text-muted-foreground transition-all hover:translate-x-1 hover:text-green-500"
+                    className="text-muted-foreground inline-block transition-all hover:translate-x-1 hover:text-green-500"
                   >
                     About
                   </Link>
@@ -136,7 +136,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="#projects"
-                    className="inline-block text-muted-foreground transition-all hover:translate-x-1 hover:text-green-500"
+                    className="text-muted-foreground inline-block transition-all hover:translate-x-1 hover:text-green-500"
                   >
                     Projects
                   </Link>
@@ -144,7 +144,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="#events"
-                    className="inline-block text-muted-foreground transition-all hover:translate-x-1 hover:text-green-500"
+                    className="text-muted-foreground inline-block transition-all hover:translate-x-1 hover:text-green-500"
                   >
                     Events
                   </Link>
@@ -152,7 +152,7 @@ export default function Footer() {
               </ul>
             </div>
             <div className="flex flex-col">
-              <h3 className="relative mb-4 inline-block text-sm font-bold uppercase tracking-wider text-foreground after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-6 after:rounded-full after:bg-green-500 after:content-['']">
+              <h3 className="text-foreground relative mb-4 inline-block text-sm font-bold tracking-wider uppercase after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-6 after:rounded-full after:bg-green-500 after:content-['']">
                 Organization
               </h3>
               <ul className="space-y-3 text-sm">
@@ -160,7 +160,7 @@ export default function Footer() {
                   <Link
                     href="https://github.com/thefossclub/CodeofConduct"
                     target="_blank"
-                    className="inline-block text-muted-foreground transition-all hover:translate-x-1 hover:text-green-500"
+                    className="text-muted-foreground inline-block transition-all hover:translate-x-1 hover:text-green-500"
                   >
                     Code of Conduct
                   </Link>
@@ -168,7 +168,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="https://github.com/thefossclub/Branding"
-                    className="inline-block text-muted-foreground transition-all hover:translate-x-1 hover:text-green-500"
+                    className="text-muted-foreground inline-block transition-all hover:translate-x-1 hover:text-green-500"
                   >
                     Branding
                   </Link>
@@ -176,7 +176,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="https://github.com/thefossclub/whitepaper"
-                    className="inline-block text-muted-foreground transition-all hover:translate-x-1 hover:text-green-500"
+                    className="text-muted-foreground inline-block transition-all hover:translate-x-1 hover:text-green-500"
                   >
                     Whitepaper
                   </Link>
@@ -184,7 +184,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="https://github.com/thefossclub/Resources"
-                    className="inline-block text-muted-foreground transition-all hover:translate-x-1 hover:text-green-500"
+                    className="text-muted-foreground inline-block transition-all hover:translate-x-1 hover:text-green-500"
                   >
                     Resources
                   </Link>
@@ -192,7 +192,7 @@ export default function Footer() {
               </ul>
             </div>
             <div className="col-span-2 flex flex-col md:col-span-1">
-              <h3 className="relative mb-4 inline-block text-sm font-bold uppercase tracking-wider text-foreground after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-6 after:rounded-full after:bg-green-500 after:content-['']">
+              <h3 className="text-foreground relative mb-4 inline-block text-sm font-bold tracking-wider uppercase after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-6 after:rounded-full after:bg-green-500 after:content-['']">
                 Contact
               </h3>
               <ul className="space-y-3 text-sm">
@@ -200,7 +200,7 @@ export default function Footer() {
                   <Link
                     href="https://linktr.ee/thefossclub"
                     target="_blank"
-                    className="inline-block text-muted-foreground transition-all hover:translate-x-1 hover:text-green-500"
+                    className="text-muted-foreground inline-block transition-all hover:translate-x-1 hover:text-green-500"
                   >
                     LinkTree
                   </Link>
@@ -208,7 +208,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="mailto:contact@thefossclub.org"
-                    className="inline-block text-muted-foreground transition-all hover:translate-x-1 hover:text-green-500"
+                    className="text-muted-foreground inline-block transition-all hover:translate-x-1 hover:text-green-500"
                   >
                     Email Us
                   </Link>
@@ -216,7 +216,7 @@ export default function Footer() {
                 <li>
                   <Link
                     href="https://discord.gg/BgHwhRZg3r"
-                    className="inline-block text-muted-foreground transition-all hover:translate-x-1 hover:text-green-500"
+                    className="text-muted-foreground inline-block transition-all hover:translate-x-1 hover:text-green-500"
                   >
                     Discord
                   </Link>
@@ -225,11 +225,11 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        <div className="relative flex flex-col items-center justify-between gap-4 border-t border-border pt-6 md:flex-row">
-          <p className="text-center text-xs text-muted-foreground sm:text-sm md:text-left">
+        <div className="border-border relative flex flex-col items-center justify-between gap-4 border-t pt-6 md:flex-row">
+          <p className="text-muted-foreground text-center text-xs sm:text-sm md:text-left">
             © {new Date().getFullYear()} The FOSS Club. All rights reserved.
           </p>
-          <p className="text-center text-xs text-muted-foreground sm:text-sm md:text-right">
+          <p className="text-muted-foreground text-center text-xs sm:text-sm md:text-right">
             Made with <span className="text-green-500">💚</span> by open source
             enthusiasts
           </p>

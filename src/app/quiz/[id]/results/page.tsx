@@ -89,7 +89,7 @@ export default async function QuizResultsPage({
             />
           </p>
           {myAttempt?.status === "SUBMITTED" ? (
-            <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700 ring-1 ring-inset ring-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:ring-emerald-500/30">
+            <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700 ring-1 ring-emerald-200 ring-inset dark:bg-emerald-950 dark:text-emerald-300 dark:ring-emerald-500/30">
               Your answers are submitted. Hang tight for the reveal at{" "}
               {formatDateTime(quiz.endAt)}.
             </p>
@@ -140,19 +140,19 @@ export default async function QuizResultsPage({
 
         {myAttempt?.status === "SUBMITTED" ? (
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-lg bg-brand-50 p-4 ring-1 ring-inset ring-brand-100 dark:bg-brand-950 dark:ring-brand-900">
-              <p className="text-sm font-medium text-brand-700 dark:text-brand-300">
+            <div className="bg-brand-50 ring-brand-100 dark:bg-brand-950 dark:ring-brand-900 rounded-lg p-4 ring-1 ring-inset">
+              <p className="text-brand-700 dark:text-brand-300 text-sm font-medium">
                 Your score
               </p>
-              <p className="mt-1 text-3xl font-bold text-brand-800 dark:text-brand-200">
+              <p className="text-brand-800 dark:text-brand-200 mt-1 text-3xl font-bold">
                 {myAttempt.score}
-                <span className="text-lg font-semibold text-brand-500 dark:text-brand-300">
+                <span className="text-brand-500 dark:text-brand-300 text-lg font-semibold">
                   {" "}
                   / {myAttempt.maxScore}
                 </span>
               </p>
             </div>
-            <div className="rounded-lg bg-slate-50 p-4 ring-1 ring-inset ring-slate-200 dark:bg-slate-800/50 dark:ring-slate-700">
+            <div className="rounded-lg bg-slate-50 p-4 ring-1 ring-slate-200 ring-inset dark:bg-slate-800/50 dark:ring-slate-700">
               <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
                 Your rank
               </p>
@@ -160,7 +160,7 @@ export default async function QuizResultsPage({
                 {myRank ? `#${myRank}` : "—"}
               </p>
             </div>
-            <div className="rounded-lg bg-slate-50 p-4 ring-1 ring-inset ring-slate-200 dark:bg-slate-800/50 dark:ring-slate-700">
+            <div className="rounded-lg bg-slate-50 p-4 ring-1 ring-slate-200 ring-inset dark:bg-slate-800/50 dark:ring-slate-700">
               <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
                 Participants
               </p>
@@ -168,7 +168,7 @@ export default async function QuizResultsPage({
             </div>
           </div>
         ) : (
-          <p className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600 ring-1 ring-inset ring-slate-200 dark:bg-slate-800/50 dark:text-slate-400 dark:ring-slate-700">
+          <p className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600 ring-1 ring-slate-200 ring-inset dark:bg-slate-800/50 dark:text-slate-400 dark:ring-slate-700">
             You did not attempt this quiz. Correct answers are shown below.
           </p>
         )}
@@ -190,7 +190,7 @@ export default async function QuizResultsPage({
                   </p>
                   <span
                     className={cn(
-                      "whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset",
+                      "rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ring-1 ring-inset",
                       myAnswer?.isCorrect
                         ? "bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:ring-emerald-500/30"
                         : "bg-slate-50 text-slate-500 ring-slate-200 dark:bg-slate-800/50 dark:text-slate-400 dark:ring-slate-700"
@@ -221,7 +221,7 @@ export default async function QuizResultsPage({
                         <span className="flex items-center gap-2">
                           {option.text}
                           {isMine && (
-                            <span className="rounded-full bg-white/70 px-2 py-0.5 text-xs font-semibold ring-1 ring-inset ring-current dark:bg-slate-900/70">
+                            <span className="rounded-full bg-white/70 px-2 py-0.5 text-xs font-semibold ring-1 ring-current ring-inset dark:bg-slate-900/70">
                               your answer
                             </span>
                           )}

@@ -155,7 +155,7 @@ export function QuizRunner({
 
   return (
     <div className="space-y-6">
-      <div className="sticky top-16 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card/95 px-4 py-3 shadow-sm backdrop-blur">
+      <div className="border-border bg-card/95 sticky top-16 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 shadow-sm backdrop-blur">
         <div>
           <h1 className="text-lg font-semibold">{title}</h1>
           <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -171,7 +171,7 @@ export function QuizRunner({
       </div>
 
       {error && (
-        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 ring-1 ring-inset ring-red-200 dark:bg-red-950/40 dark:text-red-300 dark:ring-red-900/60">
+        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 ring-1 ring-red-200 ring-inset dark:bg-red-950/40 dark:text-red-300 dark:ring-red-900/60">
           {error}
         </p>
       )}
@@ -184,7 +184,7 @@ export function QuizRunner({
                 <span className="mr-2 text-slate-400">Q{index + 1}.</span>
                 {question.text}
               </p>
-              <span className="whitespace-nowrap text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-semibold whitespace-nowrap text-slate-500 dark:text-slate-400">
                 {question.points} pt{question.points === 1 ? "" : "s"}
               </span>
             </div>
@@ -204,7 +204,7 @@ export function QuizRunner({
                     <input
                       type="radio"
                       name={question.id}
-                      className="h-4 w-4 accent-brand-600"
+                      className="accent-brand-600 h-4 w-4"
                       checked={selected}
                       onChange={() => handleSelect(question.id, option.id)}
                     />
@@ -217,13 +217,13 @@ export function QuizRunner({
         ))}
       </ol>
 
-      <div className="ml-auto flex w-fit flex-wrap items-center justify-end gap-3 rounded-xl border border-border bg-card/95 px-4 py-3 shadow-sm backdrop-blur">
+      <div className="border-border bg-card/95 ml-auto flex w-fit flex-wrap items-center justify-end gap-3 rounded-xl border px-4 py-3 shadow-sm backdrop-blur">
         <p className="text-sm text-slate-500 dark:text-slate-400">
           {answeredCount} / {questions.length} answered
         </p>
         {confirming ? (
           <div className="flex items-center gap-2">
-            <span className="hidden text-sm text-slate-600 dark:text-slate-300 sm:inline">
+            <span className="hidden text-sm text-slate-600 sm:inline dark:text-slate-300">
               Submit final answers?
             </span>
             <button

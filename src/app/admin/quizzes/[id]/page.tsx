@@ -79,7 +79,7 @@ export default async function ManageQuizPage({
         <div>
           <Link
             href="/admin"
-            className="text-sm font-semibold text-brand-600 hover:underline dark:text-brand-400"
+            className="text-brand-600 dark:text-brand-400 text-sm font-semibold hover:underline"
           >
             ← Back to admin
           </Link>

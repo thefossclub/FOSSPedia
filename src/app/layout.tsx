@@ -29,10 +29,10 @@ export default async function RootLayout({
           <InteractiveBackground />
           <SiteHeader session={session} />
           <GridBackground />
-          <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-8 pt-24">
+          <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-24 pb-8">
             {children}
           </main>
-          <div className="mx-auto w-full max-w-6xl space-y-4 px-4 pb-8 pt-24">
+          <div className="mx-auto w-full max-w-6xl space-y-4 px-4 pt-24 pb-8">
             <Footer />
           </div>
         </ThemeProvider>

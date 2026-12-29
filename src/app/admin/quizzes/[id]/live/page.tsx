@@ -22,7 +22,7 @@ export default async function LiveMonitorPage({
     <div className="space-y-6">
       <Link
         href={`/admin/quizzes/${id}`}
-        className="text-sm font-semibold text-brand-600 hover:underline dark:text-brand-400"
+        className="text-brand-600 dark:text-brand-400 text-sm font-semibold hover:underline"
       >
         ← Manage quiz
       </Link>

@@ -21,7 +21,6 @@ export function Countdown({
   const [remaining, setRemaining] = useState(() => target - Date.now());
 
   useEffect(() => {
-    setRemaining(target - Date.now());
     const interval = setInterval(() => {
       const next = target - Date.now();
       setRemaining(next);
@@ -30,7 +29,19 @@ export function Countdown({
         onExpire?.();
       }
     }, 1000);
-    return () => clearInterval(interval);
+    // Sync immediately when the target changes without setting state in the effect body.
+    const immediate = setTimeout(() => {
+      const next = target - Date.now();
+      setRemaining(next);
+      if (next <= 0) {
+        clearInterval(interval);
+        onExpire?.();
+      }
+    }, 0);
+    return () => {
+      clearTimeout(immediate);
+      clearInterval(interval);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [targetIso]);
 
@@ -43,7 +54,7 @@ export function Countdown({
         className={
           expired
             ? "font-mono font-semibold text-slate-400"
-            : "font-mono font-semibold tabular-nums text-slate-500"
+            : "font-mono font-semibold text-slate-500 tabular-nums"
         }
       >
         {expired ? "00:00" : formatDuration(remaining)}

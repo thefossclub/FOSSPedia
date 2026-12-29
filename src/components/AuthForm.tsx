@@ -179,7 +179,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
           </div>
 
           {error && (
-            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 ring-1 ring-inset ring-red-200">
+            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 ring-1 ring-red-200 ring-inset">
               {error}
             </p>
           )}
@@ -198,17 +198,17 @@ export function AuthForm({ mode }: { mode: Mode }) {
         </form>
 
         <div className="my-5 flex items-center gap-3">
-          <span className="h-px flex-1 bg-border" aria-hidden="true" />
-          <span className="text-xs uppercase tracking-wide text-slate-500">
+          <span className="bg-border h-px flex-1" aria-hidden="true" />
+          <span className="text-xs tracking-wide text-slate-500 uppercase">
             or
           </span>
-          <span className="h-px flex-1 bg-border" aria-hidden="true" />
+          <span className="bg-border h-px flex-1" aria-hidden="true" />
         </div>
 
         {oauthError && !error && (
           <p
             role="alert"
-            className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 ring-1 ring-inset ring-red-200"
+            className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 ring-1 ring-red-200 ring-inset"
           >
             {oauthError}
           </p>
@@ -233,7 +233,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
               Already have an account?{" "}
               <Link
                 href="/login"
-                className="font-semibold text-brand-600 hover:underline"
+                className="text-brand-600 font-semibold hover:underline"
               >
                 Log in
               </Link>
@@ -243,7 +243,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
               New here?{" "}
               <Link
                 href="/register"
-                className="font-semibold text-brand-600 hover:underline"
+                className="text-brand-600 font-semibold hover:underline"
               >
                 Create an account
               </Link>

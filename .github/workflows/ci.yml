@@ -32,7 +32,10 @@ jobs:
               - "package*.json"
               - "tsconfig.json"
               - "next.config.*"
-              - "tailwind.config.*"
+              - "postcss.config.*"
+              - "prisma.config.ts"
+              - "eslint.config.mjs"
+              - "src/app/globals.css"
             prisma:
               - "prisma/**"
 
@@ -57,13 +60,13 @@ jobs:
       # 3. Prisma checks (always needed if code changed)
       - name: Validate Prisma Schema
         if: steps.changes.outputs.code == 'true'
-        run: bunx prisma validate
+        run: bunx prisma7 validate
         env:
           DATABASE_URL: "postgresql://dummy:dummy@localhost:5432/dummy"
 
       - name: Generate Prisma client
         if: steps.changes.outputs.code == 'true'
-        run: bunx prisma generate
+        run: bun run db:generate
 
       # 4. Lint and Format (Format checks everything; Lint checks code)
       - name: Check formatting

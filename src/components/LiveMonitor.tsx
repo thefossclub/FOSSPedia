@@ -124,9 +124,9 @@ export function LiveMonitor({
             No submissions yet.
           </div>
         ) : (
-          <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+          <div className="border-border bg-card overflow-hidden rounded-xl border shadow-sm">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
+              <thead className="bg-slate-50 text-left text-xs tracking-wide text-slate-500 uppercase dark:bg-slate-800/60 dark:text-slate-400">
                 <tr>
                   <th className="px-4 py-3 font-semibold">#</th>
                   <th className="px-4 py-3 font-semibold">Participant</th>
@@ -139,7 +139,7 @@ export function LiveMonitor({
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {payload.topScores.map((row, index) => (
                   <tr key={row.userId}>
-                    <td className="px-4 py-3 tabular-nums text-slate-500 dark:text-slate-400">
+                    <td className="px-4 py-3 text-slate-500 tabular-nums dark:text-slate-400">
                       {index + 1}
                     </td>
                     <td className="px-4 py-3">
@@ -157,7 +157,7 @@ export function LiveMonitor({
                         / {row.maxScore}
                       </span>
                     </td>
-                    <td className="hidden px-4 py-3 text-right text-slate-500 dark:text-slate-400 sm:table-cell">
+                    <td className="hidden px-4 py-3 text-right text-slate-500 sm:table-cell dark:text-slate-400">
                       {row.submittedAt ? formatDateTime(row.submittedAt) : "—"}
                     </td>
                   </tr>

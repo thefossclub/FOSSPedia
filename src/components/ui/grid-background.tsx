@@ -1,19 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 
 export default function GridBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const dots = useRef<
     Array<{ x: number; y: number; size: number; colorIndex: number }>
   >([]);
 
   useEffect(() => {
-    setMounted(true);
     const canvas = canvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container) return;

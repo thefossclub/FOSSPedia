@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
-import type { PrismaClient } from "@prisma/client";
+import type { PrismaClient } from "@/generated/prisma/client";
 
 import { isUniqueConstraintError, resolveOAuthUser } from "@/lib/oauth-signin";
 

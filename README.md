@@ -207,7 +207,7 @@ src/
     leaderboard/       # leaderboard view
   components/          # shared UI such as countdown, quiz runner, and live monitor
   lib/                 # auth, jwt, quiz phase helpers, validation, leaderboard, and live snapshot logic
-  middleware.ts        # route protection and admin-only gating
+  proxy.ts             # route protection and admin-only gating
 ```
 
 ## Troubleshooting

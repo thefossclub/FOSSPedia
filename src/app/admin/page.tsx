@@ -62,7 +62,7 @@ export default async function AdminPage({
             No quizzes yet.{" "}
             <Link
               href="/admin/quizzes/new"
-              className="font-semibold text-brand-600 hover:underline dark:text-brand-400"
+              className="text-brand-600 dark:text-brand-400 font-semibold hover:underline"
             >
               Create your first quiz
             </Link>
@@ -71,7 +71,7 @@ export default async function AdminPage({
         ) : (
           <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500 dark:bg-slate-800/50 dark:text-slate-400">
+              <thead className="bg-slate-50 text-left text-xs tracking-wide text-slate-500 uppercase dark:bg-slate-800/50 dark:text-slate-400">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Quiz</th>
                   <th className="hidden px-4 py-3 font-semibold md:table-cell">
@@ -92,14 +92,14 @@ export default async function AdminPage({
                     <td className="px-4 py-3 font-medium text-slate-900 dark:text-slate-100">
                       {quiz.title}
                     </td>
-                    <td className="hidden px-4 py-3 text-slate-600 dark:text-slate-400 md:table-cell">
+                    <td className="hidden px-4 py-3 text-slate-600 md:table-cell dark:text-slate-400">
                       {formatDateTime(quiz.startAt)} —{" "}
                       {formatDateTime(quiz.endAt)}
                     </td>
                     <td className="px-4 py-3">
                       <PhaseBadge phase={getQuizPhase(quiz)} />
                     </td>
-                    <td className="px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-400">
+                    <td className="px-4 py-3 text-right text-slate-600 tabular-nums dark:text-slate-400">
                       {quiz._count.questions} / {quiz._count.attempts}
                     </td>
                     <td className="px-4 py-3">

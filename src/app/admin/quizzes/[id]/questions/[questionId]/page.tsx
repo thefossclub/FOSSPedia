@@ -54,7 +54,7 @@ export default async function EditQuestionPage({
       <div>
         <Link
           href={`/admin/quizzes/${quizId}`}
-          className="text-sm font-semibold text-brand-600 hover:underline dark:text-brand-400"
+          className="text-brand-600 dark:text-brand-400 text-sm font-semibold hover:underline"
         >
           ← {question.quiz.title}
         </Link>

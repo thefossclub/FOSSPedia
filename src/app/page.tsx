@@ -34,7 +34,7 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-12">
-      <section className="overflow-hidden rounded-2xl bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 px-8 py-14 text-white shadow-lg">
+      <section className="from-brand-700 via-brand-600 to-brand-500 overflow-hidden rounded-2xl bg-gradient-to-br px-8 py-14 text-white shadow-lg">
         <div className="max-w-2xl">
           <span className="badge bg-white/15 text-white ring-white/25">
             Live quiz platform
@@ -42,7 +42,7 @@ export default async function HomePage() {
           <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
             Scheduled live quizzes, scored question by question.
           </h1>
-          <p className="mt-4 text-lg text-brand-50">
+          <p className="text-brand-50 mt-4 text-lg">
             Take part during the quiz window, then see per-question results and
             a leaderboard the moment the window closes. Compete across every
             quiz to climb the global poll.
@@ -51,14 +51,14 @@ export default async function HomePage() {
             {session ? (
               <Link
                 href="/dashboard"
-                className="btn bg-white px-5 py-2.5 text-brand-700 hover:bg-brand-50"
+                className="btn text-brand-700 hover:bg-brand-50 bg-white px-5 py-2.5"
               >
                 Go to dashboard
               </Link>
             ) : (
               <Link
                 href="/register"
-                className="btn bg-white px-5 py-2.5 text-brand-700 hover:bg-brand-50"
+                className="btn text-brand-700 hover:bg-brand-50 bg-white px-5 py-2.5"
               >
                 Get started
               </Link>
@@ -93,7 +93,7 @@ export default async function HomePage() {
           <h2 className="text-2xl font-bold tracking-tight">Quizzes</h2>
           <Link
             href="/dashboard"
-            className="text-sm font-semibold text-brand-600 hover:underline"
+            className="text-brand-600 text-sm font-semibold hover:underline"
           >
             See all →
           </Link>

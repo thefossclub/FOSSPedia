@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion as m, AnimatePresence } from "framer-motion";
@@ -33,21 +33,19 @@ const NAV_LINKS = [
 
 export default function Navbar({ activeSection, session }: NavbarProps) {
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
+  const [menu, setMenu] = useState({ path: pathname, open: false });
   const [scrolled, setScrolled] = useState(false);
   const { setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  // False during SSR/first render, true once hydrated — avoids a theme mismatch.
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
+  // Deriving open state from pathname closes the mobile menu on route change.
+  const isOpen = menu.path === pathname && menu.open;
   const isDark = mounted && resolvedTheme === "dark";
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
 
   useLenis((lenis) => {
     const shouldBeScrolled = lenis.scroll > 50;
@@ -57,7 +55,7 @@ export default function Navbar({ activeSection, session }: NavbarProps) {
   });
 
   const toggleMenu = () => {
-    setIsOpen(!isOpen);
+    setMenu({ path: pathname, open: !isOpen });
   };
 
   const toggleTheme = () => {
@@ -108,7 +106,7 @@ export default function Navbar({ activeSection, session }: NavbarProps) {
     <>
       <AnimatePresence>
         <m.header
-          className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${scrolled ? "py-2" : "py-3"}`}
+          className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${scrolled ? "py-2" : "py-3"}`}
           initial={{ y: -100 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.5 }}
@@ -158,7 +156,7 @@ export default function Navbar({ activeSection, session }: NavbarProps) {
                         {link.name}
                         {active && (
                           <m.span
-                            className="bg-gradient-green absolute -bottom-1 left-0 right-0 h-0.5"
+                            className="bg-gradient-green absolute right-0 -bottom-1 left-0 h-0.5"
                             layoutId="navbar-indicator"
                             transition={{ type: "spring", duration: 0.6 }}
                           />
@@ -210,7 +208,7 @@ export default function Navbar({ activeSection, session }: NavbarProps) {
                     </Link>
                     <Link
                       href="/register"
-                      className="bg-gradient-green btn-glow whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+                      className="bg-gradient-green btn-glow rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap text-white transition-opacity hover:opacity-90"
                     >
                       Get started
                     </Link>
@@ -273,7 +271,7 @@ export default function Navbar({ activeSection, session }: NavbarProps) {
             />
             {/* Menu Panel */}
             <m.div
-              className="fixed bottom-0 left-0 right-0 top-0 z-[101] flex items-center justify-center p-6 md:hidden"
+              className="fixed top-0 right-0 bottom-0 left-0 z-[101] flex items-center justify-center p-6 md:hidden"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
@@ -289,7 +287,7 @@ export default function Navbar({ activeSection, session }: NavbarProps) {
                 {/* Close button */}
                 <button
                   onClick={toggleMenu}
-                  className={`absolute right-4 top-4 rounded-full p-2 transition-colors ${
+                  className={`absolute top-4 right-4 rounded-full p-2 transition-colors ${
                     isDark
                       ? "text-gray-400 hover:bg-white/10 hover:text-white"
                       : "text-gray-500 hover:bg-gray-100 hover:text-gray-900"
