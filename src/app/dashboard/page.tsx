@@ -6,7 +6,7 @@ import { requireUser } from "@/lib/auth";
 import { getGlobalRank } from "@/lib/leaderboard";
 import { prisma } from "@/lib/prisma";
 import { getQuizPhase } from "@/lib/quiz";
-import { formatDateTime } from "@/lib/utils";
+import { LocalDateTime } from "@/components/LocalDateTime";
 
 export const dynamic = "force-dynamic";
 
@@ -241,7 +241,8 @@ function QuizCard({
         </p>
       )}
       <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
-        {formatDateTime(quiz.startAt)} — {formatDateTime(quiz.endAt)}
+        <LocalDateTime value={new Date(quiz.startAt).toISOString()} /> —{" "}
+        <LocalDateTime value={new Date(quiz.endAt).toISOString()} />
       </p>
       <div className="mt-auto flex items-center justify-between gap-3 pt-4">
         <div>{footer}</div>

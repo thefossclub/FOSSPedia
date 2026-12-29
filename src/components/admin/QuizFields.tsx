@@ -70,8 +70,8 @@ export function QuizFields({ defaults }: { defaults?: QuizFieldsDefaults }) {
         </div>
       </div>
       <p className="text-xs text-slate-500">
-        Times are entered and shown in IST (UTC+5:30). A typical window is 3
-        hours, e.g. 18:00–21:00 IST.
+        Times are entered in IST (UTC+5:30). Participants see them in their
+        local timezone. A typical window is 3 hours, e.g. 18:00–21:00 IST.
       </p>
     </div>
   );

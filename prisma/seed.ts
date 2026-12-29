@@ -245,7 +245,7 @@ async function main() {
     ],
   });
 
-  // 3) A draft scheduled for the coming Saturday at 18:00 IST (UTC+5:30).
+  // 3) A draft scheduled for the coming Saturday at 18:00 IST (UTC+5:30) [participants see the Saturday 18:00 IST window converted to their local timezone].
   const IST_OFFSET_MS = (5 * 60 + 30) * 60 * 1000;
   const nowIst = new Date(now.getTime() + IST_OFFSET_MS);
   const nextSaturday = new Date(
