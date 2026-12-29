@@ -1,3 +1,5 @@
+import { SkeletonBar } from "@/components/Skeleton";
+
 export default function QuizLoading() {
   return (
     <div className="space-y-6" role="status" aria-live="polite">
@@ -16,13 +18,5 @@ export default function QuizLoading() {
         </div>
       </div>
     </div>
-  );
-}
-
-function SkeletonBar({ className }: { className: string }) {
-  return (
-    <div
-      className={`animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800 ${className}`}
-    />
   );
 }

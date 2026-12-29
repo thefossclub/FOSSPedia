@@ -1,3 +1,5 @@
+import { SkeletonBar } from "@/components/Skeleton";
+
 export default function DashboardLoading() {
   return (
     <div className="space-y-8" role="status" aria-live="polite">
@@ -44,13 +46,5 @@ export default function DashboardLoading() {
         </div>
       </section>
     </div>
-  );
-}
-
-function SkeletonBar({ className }: { className: string }) {
-  return (
-    <div
-      className={`animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800 ${className}`}
-    />
   );
 }

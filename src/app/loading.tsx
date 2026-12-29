@@ -1,3 +1,5 @@
+import { SkeletonBar } from "@/components/Skeleton";
+
 export default function RootLoading() {
   return (
     <div className="space-y-8" role="status" aria-live="polite">
@@ -24,13 +26,5 @@ export default function RootLoading() {
         </div>
       </section>
     </div>
-  );
-}
-
-function SkeletonBar({ className }: { className: string }) {
-  return (
-    <div
-      className={`animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800 ${className}`}
-    />
   );
 }
