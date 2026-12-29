@@ -5,7 +5,8 @@ import useSWR from "swr";
 import { PhaseBadge } from "@/components/PhaseBadge";
 import { Countdown } from "@/components/Countdown";
 import type { QuizPhase } from "@/lib/quiz";
-import { formatDateTime, initialsOf } from "@/lib/utils";
+import { initialsOf } from "@/lib/utils";
+import { LocalDateTime } from "./LocalDateTime";
 
 type LivePayload = {
   quiz: {
@@ -86,8 +87,8 @@ export function LiveMonitor({
 
         <div className="grid gap-3 text-sm sm:grid-cols-2">
           <p className="text-slate-600 dark:text-slate-400">
-            Window: {formatDateTime(payload.quiz.startAt)} —{" "}
-            {formatDateTime(payload.quiz.endAt)}
+            Window: <LocalDateTime value={payload.quiz.startAt} /> —{" "}
+            <LocalDateTime value={payload.quiz.endAt} />
           </p>
           <p className="sm:text-right">
             <Countdown
@@ -158,7 +159,11 @@ export function LiveMonitor({
                       </span>
                     </td>
                     <td className="hidden px-4 py-3 text-right text-slate-500 dark:text-slate-400 sm:table-cell">
-                      {row.submittedAt ? formatDateTime(row.submittedAt) : "—"}
+                      {row.submittedAt ? (
+                        <LocalDateTime value={row.submittedAt} />
+                      ) : (
+                        "—"
+                      )}
                     </td>
                   </tr>
                 ))}

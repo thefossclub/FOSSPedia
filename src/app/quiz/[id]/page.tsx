@@ -7,7 +7,7 @@ import { QuizRunner } from "@/components/QuizRunner";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getQuizPhase } from "@/lib/quiz";
-import { formatDateTime } from "@/lib/utils";
+import { LocalDateTime } from "@/components/LocalDateTime";
 
 export const dynamic = "force-dynamic";
 
@@ -76,8 +76,9 @@ export default async function QuizPage({
             </p>
           )}
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Window: {formatDateTime(quiz.startAt)} —{" "}
-            {formatDateTime(quiz.endAt)}
+            Window:{" "}
+            <LocalDateTime value={new Date(quiz.startAt).toISOString()} /> —{" "}
+            <LocalDateTime value={new Date(quiz.endAt).toISOString()} />
           </p>
 
           {phase === "UPCOMING" && (
@@ -92,7 +93,7 @@ export default async function QuizPage({
           {phase === "UPCOMING" && (
             <p className="text-slate-500 dark:text-slate-400">
               This quiz is scheduled. Come back when the window opens at{" "}
-              {formatDateTime(quiz.startAt)}.
+              <LocalDateTime value={new Date(quiz.startAt).toISOString()} />.
             </p>
           )}
 
@@ -122,7 +123,7 @@ export default async function QuizPage({
           </h1>
           <p className="text-slate-500 dark:text-slate-400">
             Results will be released when the window closes at{" "}
-            {formatDateTime(quiz.endAt)}.
+            <LocalDateTime value={new Date(quiz.endAt).toISOString()} />.
           </p>
           <Link href={`/quiz/${quiz.id}/results`} className="btn-primary">
             Continue

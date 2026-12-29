@@ -4,7 +4,7 @@ import { PhaseBadge } from "@/components/PhaseBadge";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getQuizPhase } from "@/lib/quiz";
-import { formatDateTime } from "@/lib/utils";
+import { LocalDateTime } from "@/components/LocalDateTime";
 
 export const dynamic = "force-dynamic";
 
@@ -127,8 +127,11 @@ export default async function HomePage() {
                     </p>
                   )}
                   <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
-                    {formatDateTime(quiz.startAt)} —{" "}
-                    {formatDateTime(quiz.endAt)}
+                    <LocalDateTime
+                      value={new Date(quiz.startAt).toISOString()}
+                    />{" "}
+                    —{" "}
+                    <LocalDateTime value={new Date(quiz.endAt).toISOString()} />
                   </p>
                 </Link>
               );

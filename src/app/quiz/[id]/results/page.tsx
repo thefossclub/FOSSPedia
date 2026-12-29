@@ -8,7 +8,8 @@ import { requireUser } from "@/lib/auth";
 import { getQuizLeaderboard } from "@/lib/leaderboard";
 import { prisma } from "@/lib/prisma";
 import { areResultsReleased, getQuizPhase } from "@/lib/quiz";
-import { cn, formatDateTime } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { LocalDateTime } from "@/components/LocalDateTime";
 
 export const dynamic = "force-dynamic";
 
@@ -91,7 +92,7 @@ export default async function QuizResultsPage({
           {myAttempt?.status === "SUBMITTED" ? (
             <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700 ring-1 ring-inset ring-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:ring-emerald-500/30">
               Your answers are submitted. Hang tight for the reveal at{" "}
-              {formatDateTime(quiz.endAt)}.
+              <LocalDateTime value={new Date(quiz.endAt).toISOString()} />.
             </p>
           ) : (
             <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -135,7 +136,8 @@ export default async function QuizResultsPage({
           </Link>
         </div>
         <p className="text-sm text-slate-500 dark:text-slate-400">
-          Window: {formatDateTime(quiz.startAt)} — {formatDateTime(quiz.endAt)}
+          Window: <LocalDateTime value={new Date(quiz.startAt).toISOString()} />{" "}
+          - <LocalDateTime value={new Date(quiz.endAt).toISOString()} />
         </p>
 
         {myAttempt?.status === "SUBMITTED" ? (

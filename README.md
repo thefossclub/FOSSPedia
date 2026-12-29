@@ -10,7 +10,7 @@ and results, correct answers, and leaderboards are hidden until the quiz closes.
 
 - **Email/password authentication** using bcrypt and signed HTTP-only JWT session cookies.
 - **Role-based access**: the first registered user becomes an admin, and non-admins are redirected away from `/admin`.
-- **Time-based quiz lifecycle**: quizzes are scheduled in IST (UTC+5:30), derive `UPCOMING`/`LIVE`/`ENDED` phases, and can be placed in `ARCHIVED` once complete.
+- **Time-based quiz lifecycle**: quizzes are scheduled in IST (UTC+5:30) and displayed to participants in their browser's local timezone (with the zone label), derive `UPCOMING`/`LIVE`/`ENDED` phases, and can be placed in `ARCHIVED` once complete.
 - **Participant flow**: start or resume an attempt, autosave answers, show a live countdown, and auto-submit when the timer expires.
 - **Result gating**: scores, ranks, per-question feedback, and correct answers remain hidden until the quiz window closes.
 - **Leaderboard**: a per-quiz leaderboard and a global leaderboard, with automatic polling and result release checks.
@@ -161,7 +161,7 @@ src/
 
 - **`AUTH_SECRET environment variable is required in production`** — add `AUTH_SECRET` to `.env` before deploying.
 - **`Can't reach database server`** — confirm `DATABASE_URL` points to the direct Postgres connection and not a pooler endpoint.
-- **Times look off by a few hours** — all quiz windows are entered and displayed in IST (UTC+5:30).
+- **Times look off by a few hours** — admins enter and view quiz windows in IST (UTC+5:30), while participant pages convert them to your browser's local timezone. Check the zone label next to the timestamp (or hover for the full timezone name).
 - **No quizzes on the dashboard** — only `PUBLISHED` quizzes appear for participants. Publish a quiz in the admin console or run `bun run seed`.
 - **Admin pages redirect to `/dashboard`** — only the admin role is permitted inside `/admin`.
 

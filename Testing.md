@@ -1,6 +1,6 @@
 ### Manual test plan
 
-Use two browsers (or one normal + one private window) so you can be an admin and a participant at the same time. All times are shown and entered in IST (UTC+5:30).
+Use two browsers (or one normal + one private window) so you can be an admin and a participant at the same time. Admins enter and view times in IST (UTC+5:30), while participant-facing pages display them in the browser's local timezone with the zone label (hover for the full IANA timezone name). Seeded demo quizzes assume IST (for example, the draft quiz scheduled for Saturday 18:00 IST), so their displayed times will shift if you test under a different browser timezone (e.g., via DevTools Sensors).
 
 #### 1. Authentication
 
