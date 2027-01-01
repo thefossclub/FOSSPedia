@@ -332,10 +332,7 @@ export default function Navbar({ activeSection, session }: NavbarProps) {
                               : "border-gray-200 bg-gray-100 text-gray-700"
                           }`}
                         >
-                          Signed in as{" "}
-                          <span className="font-semibold">
-                            {session.name.split(" ")[0]}
-                          </span>
+                          <span className="font-semibold">{session.name}</span>
                         </m.div>
                         <m.div
                           initial={{ y: 20, opacity: 0 }}
