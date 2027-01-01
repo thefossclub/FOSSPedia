@@ -42,6 +42,18 @@ async function linkAccount(
   }
 }
 
+async function claimUnverifiedAccount(
+  db: PrismaClient,
+  user: { id: string; emailVerified: Date | null }
+): Promise<void> {
+  if (user.emailVerified) return;
+  await db.user.update({
+    where: { id: user.id },
+    data: { emailVerified: new Date(), passwordHash: null },
+  });
+  await db.emailVerification.deleteMany({ where: { userId: user.id } });
+}
+
 /**
  * Resolve the local user for an OAuth sign-in. Repeated sign-ins reuse the stored
  * provider account. An existing local account is linked only when the provider has
@@ -66,18 +78,17 @@ export async function resolveOAuthUser(
 
   const existingUser = await db.user.findUnique({
     where: { email },
-    select: { id: true },
+    select: { id: true, emailVerified: true },
   });
   if (existingUser) {
-    return {
-      ok: true,
-      userId: await linkAccount(
-        db,
-        provider,
-        providerAccountId,
-        existingUser.id
-      ),
-    };
+    const userId = await linkAccount(
+      db,
+      provider,
+      providerAccountId,
+      existingUser.id
+    );
+    await claimUnverifiedAccount(db, existingUser);
+    return { ok: true, userId };
   }
 
   try {
@@ -88,6 +99,8 @@ export async function resolveOAuthUser(
           name: profile.name ?? profile.login ?? email.split("@")[0],
           passwordHash: null,
           image: profile.avatarUrl,
+          // it has already verified for the address.
+          emailVerified: new Date(),
           role: "USER",
         },
         select: { id: true },
@@ -103,12 +116,16 @@ export async function resolveOAuthUser(
     // A concurrent registration claimed the email; link to that account instead.
     const racedUser = await db.user.findUnique({
       where: { email },
-      select: { id: true },
+      select: { id: true, emailVerified: true },
     });
     if (!racedUser) throw error;
-    return {
-      ok: true,
-      userId: await linkAccount(db, provider, providerAccountId, racedUser.id),
-    };
+    const userId = await linkAccount(
+      db,
+      provider,
+      providerAccountId,
+      racedUser.id
+    );
+    await claimUnverifiedAccount(db, racedUser);
+    return { ok: true, userId };
   }
 }

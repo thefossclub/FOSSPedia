@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-
-import { createSessionToken, hashPassword, setSessionCookie } from "@/lib/auth";
+import { hashPassword } from "@/lib/auth";
+import { issueVerificationCode } from "@/lib/email-verification";
 import { prisma } from "@/lib/prisma";
 import { firstZodError, registerSchema } from "@/lib/validation";
 
@@ -37,18 +37,19 @@ export async function POST(request: Request) {
   const userCount = await prisma.user.count();
   const role = userCount === 0 ? "ADMIN" : "USER";
 
+  //account stays unverified until the code is confirmed via /api/auth/verify-email.
   const user = await prisma.user.create({
     data: { name, email, passwordHash: await hashPassword(password), role },
-    select: { id: true, name: true, email: true, role: true },
+    select: { id: true, name: true, email: true },
   });
 
-  const token = await createSessionToken({
-    userId: user.id,
-    email: user.email,
-    name: user.name,
-    role: user.role,
-  });
-  await setSessionCookie(token);
-
-  return NextResponse.json({ user }, { status: 201 });
+  const sent = await issueVerificationCode(user);
+  return NextResponse.json(
+    {
+      verificationRequired: true,
+      email: user.email,
+      emailSent: sent.ok,
+    },
+    { status: 201 }
+  );
 }

@@ -10,6 +10,7 @@ type FakeUser = {
   name: string;
   passwordHash: string | null;
   image: string | null;
+  emailVerified?: Date | null;
   role: "USER" | "ADMIN";
 };
 
@@ -76,6 +77,18 @@ function createFakeDb(
           [...users.values()].find((user) => user.email === where.email) ?? null
         );
       },
+      update: async ({
+        where,
+        data,
+      }: {
+        where: { id: string };
+        data: Partial<FakeUser>;
+      }) => {
+        const user = users.get(where.id);
+        if (!user) throw new Error("not found");
+        Object.assign(user, data);
+        return user;
+      },
       create: async ({ data }: { data: Omit<FakeUser, "id"> }) => {
         if ([...users.values()].some((user) => user.email === data.email)) {
           throw uniqueError();
@@ -90,6 +103,9 @@ function createFakeDb(
         users.set(user.id, user);
         return user;
       },
+    },
+    emailVerification: {
+      deleteMany: async () => ({ count: 0 }),
     },
     $transaction: async (fn: (tx: unknown) => Promise<unknown>) => fn(db),
   };
@@ -116,6 +132,7 @@ const localUser = {
   name: "Local Name",
   passwordHash: "hash",
   image: null,
+  emailVerified: new Date("2026-11-17"),
   role: "USER" as const,
 };
 
@@ -170,6 +187,19 @@ describe("resolveOAuthUser", () => {
     expect(user?.image).toBeNull();
   });
 
+  it("claims an unverified local account: drops its password and verifies it", async () => {
+    const fake = createFakeDb();
+    fake.addUser({ ...localUser, emailVerified: null });
+    expect(await resolveOAuthUser(fake.db, "github", profile)).toEqual({
+      ok: true,
+      userId: "u1",
+    });
+    const user = fake.users.get("u1");
+    expect(user?.passwordHash).toBeNull();
+    expect(user?.emailVerified).toBeInstanceOf(Date);
+    expect(user?.name).toBe("Local Name");
+  });
+
   it("creates a new user with provider profile data and no password", async () => {
     const fake = createFakeDb();
 
@@ -183,6 +213,7 @@ describe("resolveOAuthUser", () => {
       name: "The Octocat",
       passwordHash: null,
       image: "https://avatars.example.com/octocat.png",
+      emailVerified: expect.any(Date),
       role: "USER",
     });
     expect([...fake.accounts.values()]).toEqual([
